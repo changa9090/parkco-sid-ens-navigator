@@ -251,7 +251,7 @@
     none: { ko: "해당 없음 (일반 만 45세 미만 기준)", en: "None (Standard Under-45 Rule)" },
     dama_50_55: { ko: "DAMA 연령 상한 특례(만 50·55세)", en: "DAMA Age Cap Concession (Under 50 or 55 · Labour Agreement)" },
     fwhit: { ko: "Fair Work 고소득 기준($190,100) 면제 특례 (186 TRT 2년 · 494 3년 / 186 DE 제외)", en: "Fair Work High Income Threshold ($190,100) Exemption (186 TRT 2 yrs · 494 3 yrs / NOT 186 DE)" },
-    medical_academic: { ko: "학계(Level B~E)·정부 과학연구원·NZ 444/461·지방 의사 연령 면제 특례", en: "Academic (Level B–E) / Gov Scientific / NZ 444·461 / Regional Medical Exemption" }
+    medical_academic: { ko: "학계(Level A~E)·정부 과학연구원·지방 의사 연령 면제 특례 (NZ 444/461 근로자는 494·186 DE만 해당)", en: "Academic (Level A–E) / Gov Scientific / Regional Medical exemption (NZ 444·461 workers: 494 and 186 DE only)" }
   };
 
   const AMSR_QUADRANTS = {
@@ -569,13 +569,13 @@
       stR5C4: "<strong>$79,423</strong> (CSIT) &amp; ≥ AMSR · Nom $540",
       stR5C5: "<strong>3+ Yrs FTE</strong> Relevant Experience",
       stR5C6: "Overall <strong>6.0</strong> (each 6.0)",
-      stR5C7: "<strong>Under 45</strong> (<strong>NO FWHIT Exemption</strong> · Academic / Gov Sci / NZ / Reg. Med Only)",
+      stR5C7: "<strong>Under 45</strong> (<strong>NO FWHIT Exemption</strong> · Academic / Gov Sci / NZ 444/461 Only)",
       stR6C2: "Regional Temp (5 yrs) → <strong>PR 191</strong> after 3 yrs",
       stR6C3: "Regional List (ROL + CSOL) + Skills Assessment",
       stR6C4: "<strong>$79,423</strong> (CSIT) · <strong>$0 Nil Nom (reg 2.73B)</strong>",
       stR6C5: "<strong>3+ Yrs FTE</strong> Relevant (DAMA 1–2 yrs)",
       stR6C6: "Overall <strong>6.0</strong> (each 6.0; DAMA Concessions)",
-      stR6C7: "<strong>Under 45</strong> (FWHIT 3 yrs · DAMA LA 50/55)",
+      stR6C7: "<strong>Under 45</strong> (FWHIT 2 yrs · DAMA LA 50/55)",
       footerFirmLine: "<strong style=\"color:#FFFFFF;\">PNC Legal Pty Ltd t/a Park &amp; Co Lawyers</strong> · Chang Min Park | Legal Practitioner Director (QLS Accredited Specialist in Immigration Law)"
     }
   };
@@ -810,8 +810,8 @@
           streamKo: "ENS 186 Direct Entry",
           streamEn: "ENS 186 Direct Entry",
           ageOk: false,
-          verdictKo: `❌ 만 ${age}세 · FWHIT($190,100) 고소득 면제 불가 · Not Age-Exempt via FWHIT (LIN 19/216 FWHIT age exemption applies to 186 TRT [2 yrs] & 494 [3 yrs], NOT 186 Direct Entry · check Academic / Scientific / NZ 444·461 streams or Labour Agreement)`,
-          verdictEn: `❌ Not Age-Exempt via FWHIT (LIN 19/216 FWHIT age exemption applies to 186 TRT [2 yrs] & 494 [3 yrs], NOT 186 Direct Entry · check Academic / Scientific / NZ 444·461 streams or Labour Agreement)`
+          verdictKo: `❌ 만 ${age}세 · FWHIT($190,100) 고소득 면제 불가 · Not Age-Exempt via FWHIT (LIN 19/216 FWHIT age exemption applies to 186 TRT & 494 [2 yrs in last 3], NOT 186 Direct Entry · check Academic / Scientific / NZ 444·461 streams or Labour Agreement)`,
+          verdictEn: `❌ Not Age-Exempt via FWHIT (LIN 19/216 FWHIT age exemption applies to 186 TRT & 494 [2 yrs in last 3], NOT 186 Direct Entry · check Academic / Scientific / NZ 444·461 streams or Labour Agreement)`
         };
       }
       if (ageEx === "dama_50_55") {
@@ -830,8 +830,8 @@
           streamKo: "ENS 186 Direct Entry",
           streamEn: "ENS 186 Direct Entry",
           ageOk: true,
-          verdictKo: `✅ 만 ${age}세 · LIN 19/216 학계(Level B~E)·정부 과학연구원(Skill 1~2)·NZ 444/461·지방 의사 특례 해당 시 면제 가능`,
-          verdictEn: `✅ Age ${age} · Exempt under LIN 19/216 Academic (Level B–E) / Gov Scientific (Skill 1–2) / NZ 444·461 / Regional Medical stream`
+          verdictKo: `✅ 만 ${age}세 · LIN 19/216 학계(Level A~E)·정부 과학연구원(Skill 1~2)·NZ 444/461 특례 해당 시 면제 가능`,
+          verdictEn: `✅ Age ${age} · Exempt under LIN 19/216 Academic (Level A–E) / Gov Scientific (Skill 1–2) / NZ 444·461 worker`
         };
       }
       return {
@@ -839,7 +839,7 @@
         streamKo: "ENS 186 Direct Entry",
         streamEn: "ENS 186 Direct Entry",
         ageOk: false,
-        verdictKo: `❌ 만 ${age}세 · 만 45세 상한 초과 (주의: 186 DE는 FWHIT 고소득 면제 불가 · 학계·정부과학·NZ 444/461·지방의사 또는 Labour Agreement 검토 필수)`,
+        verdictKo: `❌ 만 ${age}세 · 만 45세 상한 초과 (주의: 186 DE는 FWHIT 고소득 면제 불가 · 학계·정부과학·NZ 444/461 또는 Labour Agreement 검토 필수)`,
         verdictEn: `❌ Age ${age} · Exceeds under-45 cap (Note: FWHIT does NOT exempt 186 Direct Entry · check Academic / Scientific / NZ 444·461 or Labour Agreement)`
       };
     }
@@ -851,8 +851,8 @@
           streamKo: "SESR Subclass 494",
           streamEn: "SESR Subclass 494",
           ageOk: true,
-          verdictKo: `✅ 만 ${age}세 · LIN 19/216 FWHIT($190,100) 면제 가능 · 단 494는 직전 3년 연속 FWHIT 이상 소득 입증 필수 (186 TRT는 2년 · 186 DE는 면제 불가)`,
-          verdictEn: `✅ Age ${age} · Exempt via LIN 19/216 FWHIT ($190,100), provided 3 years of FWHIT earnings are met for Subclass 494 (vs 2 years for 186 TRT; NOT available for 186 DE)`
+          verdictKo: `✅ 만 ${age}세 · LIN 19/216 FWHIT($190,100) 면제 가능 · 단 494도 186 TRT와 같이 직전 3년 중 2년간 매년 FWHIT 이상 소득 입증 필수 (186 DE는 면제 불가)`,
+          verdictEn: `✅ Age ${age} · Exempt via LIN 19/216 FWHIT ($190,100), provided 2 years of FWHIT earnings in the last 3 years (same as 186 TRT; NOT available for 186 DE)`
         };
       }
       if (ageEx === "dama_50_55") {
@@ -881,7 +881,7 @@
           streamKo: "SESR Subclass 494",
           streamEn: "SESR Subclass 494",
           ageOk: true,
-          verdictKo: `✅ 만 ${age}세 · LIN 19/216 학계(Level B~E)·정부 과학연구원·NZ 444/461·지방 의사 연령 면제 대상`,
+          verdictKo: `✅ 만 ${age}세 · LIN 19/216 학계(Level A~E)·정부 과학연구원·NZ 444/461·지방 의사 연령 면제 대상`,
           verdictEn: `✅ Age ${age} · Eligible under LIN 19/216 Academic / Gov Scientific / NZ 444·461 / Regional Medical exemption`
         };
       }
@@ -890,8 +890,8 @@
         streamKo: "SESR Subclass 494",
         streamEn: "SESR Subclass 494",
         ageOk: false,
-        verdictKo: `❌ 만 ${age}세 · 일반 494 연령 상한(만 45세 미만) 초과 · FWHIT 3년 연속 고소득·학계·지방의사 또는 DAMA Labour Agreement(만 50·55세) 특례 검토 필요`,
-        verdictEn: `❌ Age ${age} · Exceeds standard under-45 cap for Subclass 494 · check FWHIT (3 yrs), Academic/Medical, or DAMA Labour Agreement (50/55) concessions`
+        verdictKo: `❌ 만 ${age}세 · 일반 494 연령 상한(만 45세 미만) 초과 · FWHIT 2년(직전 3년 중) 고소득·학계·지방의사 또는 DAMA Labour Agreement(만 50·55세) 특례 검토 필요`,
+        verdictEn: `❌ Age ${age} · Exceeds standard under-45 cap for Subclass 494 · check FWHIT (2 of last 3 yrs), Academic/Medical, or DAMA Labour Agreement (50/55) concessions`
       };
     }
 
@@ -902,8 +902,8 @@
         streamKo: "ENS 186 TRT",
         streamEn: "ENS 186 TRT",
         ageOk: true,
-        verdictKo: `✅ 만 ${age}세 · LIN 19/216 FWHIT($190,100) 연령 면제 대상 · 186 TRT는 지명 스폰서 아래 457/482 소지자로 2년 연속 FWHIT 이상 보수 충족 시 면제 (참고: 494는 3년 필요 · 186 DE는 FWHIT 면제 불가)`,
-        verdictEn: `✅ Age ${age} · Eligible under LIN 19/216 FWHIT ($190,100) exemption · 186 TRT requires 2 years on 457/482 earning ≥ FWHIT with nominating sponsor (494 requires 3 yrs; NOT available for 186 DE)`
+        verdictKo: `✅ 만 ${age}세 · LIN 19/216 FWHIT($190,100) 연령 면제 대상 · 186 TRT는 지명 스폰서 아래 457/482 소지자로 2년 연속 FWHIT 이상 보수 충족 시 면제 (494도 동일 2년 기준 · 186 DE는 FWHIT 면제 불가)`,
+        verdictEn: `✅ Age ${age} · Eligible under LIN 19/216 FWHIT ($190,100) exemption · 186 TRT requires 2 years on 457/482 earning ≥ FWHIT with nominating sponsor (same 2-year test for 494; NOT available for 186 DE)`
       };
     }
     if (ageEx === "dama_50_55") {
@@ -932,8 +932,8 @@
         streamKo: "ENS 186 TRT",
         streamEn: "ENS 186 TRT",
         ageOk: true,
-        verdictKo: `✅ 만 ${age}세 · LIN 19/216 학계(Level B~E)·정부 과학연구원·NZ 444/461·지방 의사 연령 면제 특례 대상입니다.`,
-        verdictEn: `✅ Age ${age} · Eligible under LIN 19/216 Academic / Gov Scientific / NZ 444·461 / Regional Medical age exemption.`
+        verdictKo: `✅ 만 ${age}세 · LIN 19/216 학계(Level A~E)·정부 과학연구원·지방 의사(2년 지방 근무) 연령 면제 특례 대상입니다.`,
+        verdictEn: `✅ Age ${age} · Eligible under LIN 19/216 Academic / Gov Scientific / Regional Medical Practitioner age exemption.`
       };
     }
     return {
